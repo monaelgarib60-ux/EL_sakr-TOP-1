@@ -1,105 +1,32 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+.browser-section {
+  margin-top: 20px;
 }
 
-body {
-  background: #100d1d;
-  color: #fff;
-  font-family: Arial, sans-serif;
-  padding: 18px;
+.browser-bar {
+  display: flex;
+  gap: 8px;
 }
 
-header {
-  background: linear-gradient(135deg, #792fe0, #251044);
-  padding: 30px 15px;
-  text-align: center;
-  border-radius: 18px;
-  margin-bottom: 25px;
+.browser-bar input {
+  flex: 1;
+  min-width: 0;
 }
 
-header h1 {
-  font-size: 28px;
-  margin-bottom: 10px;
+.browser-bar button {
+  width: 75px;
+  margin-top: 0;
 }
 
-header p {
-  color: #e0d2ff;
-}
-
-.container {
-  max-width: 550px;
-  margin: auto;
-}
-
-section {
-  background: #1d1830;
-  padding: 22px;
-  border: 1px solid #493568;
-  border-radius: 16px;
-  margin-bottom: 20px;
-}
-
-h2 {
-  color: #c7a5ff;
-  margin-bottom: 20px;
-}
-
-label {
-  display: block;
-  margin: 16px 0 8px;
-}
-
-input,
-select {
+#browserPreview {
   width: 100%;
-  padding: 14px;
-  border-radius: 10px;
-  background: #100d1d;
-  color: white;
+  height: 500px;
+  margin-top: 15px;
   border: 1px solid #60458b;
-  font-size: 16px;
+  border-radius: 12px;
+  background: white;
 }
 
-select:disabled {
-  opacity: 0.5;
-}
-
-button {
-  width: 100%;
-  padding: 15px;
-  margin-top: 22px;
-  border: none;
-  border-radius: 10px;
-  background: #8649df;
-  color: white;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #a16aff;
-}
-
-#status,
-#progressText {
-  margin-top: 18px;
-  line-height: 1.8;
+#browserStatus {
+  margin-top: 10px;
   color: #d4c2ff;
-}
-
-.progress {
-  height: 14px;
-  background: #39304c;
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-#progressBar {
-  width: 0%;
-  height: 100%;
-  background: #9b65ff;
-  transition: width 0.3s;
 }
