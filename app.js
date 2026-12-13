@@ -5,45 +5,54 @@ const statusBox = document.getElementById("status");
 const progressBar = document.getElementById("progressBar");
 const progressText = document.getElementById("progressText");
 
+const subjects = {
+  first: [
+    { value: "javascript", name: "JavaScript" }
+  ],
+  second: [
+    { value: "finance", name: "الثقافة المالية" },
+    { value: "python", name: "Python" },
+    { value: "javascript", name: "JavaScript" }
+  ]
+};
+
 grade.addEventListener("change", () => {
-  subject.innerHTML = "";
+  subject.innerHTML = '<option value="">اختر المادة</option>';
 
-  if (grade.value === "first") {
-    subject.disabled = false;
-    addSubject("javascript", "JavaScript");
-  } else if (grade.value === "second") {
-    subject.disabled = false;
-    addSubject("finance", "الثقافة المالية");
-    addSubject("python", "Python");
-    addSubject("javascript", "JavaScript");
-  } else {
+  const selected = subjects[grade.value];
+
+  if (!selected) {
     subject.disabled = true;
-    addSubject("", "حدد الصف أولاً");
-  }
-});
-
-function addSubject(value, text) {
-  const option = document.createElement("option");
-  option.value = value;
-  option.textContent = text;
-  subject.appendChild(option);
-}
-
-startBtn.addEventListener("click", () => {
-  const code = document.getElementById("studentCode").value.trim();
-  const password = document.getElementById("studentPassword").value;
-
-  if (!code || !password || !grade.value || !subject.value) {
-    statusBox.textContent = "من فضلك أكمل جميع البيانات والاختيارات.";
     return;
   }
 
+  subject.disabled = false;
+
+  selected.forEach(item => {
+    const option = document.createElement("option");
+    option.value = item.value;
+    option.textContent = item.name;
+    subject.appendChild(option);
+  });
+
+  statusBox.textContent = "اختر المادة للمتابعة.";
+});
+
+startBtn.addEventListener("click", () => {
+  if (!grade.value || !subject.value) {
+    statusBox.textContent = "من فضلك حدد الصف والمادة أولاً.";
+    return;
+  }
+
+  const gradeName =
+    grade.value === "first" ? "الأول الثانوي" : "الثاني الثانوي";
+
+  const subjectName =
+    subject.options[subject.selectedIndex].text;
+
   statusBox.textContent =
-    "تم التحقق من إدخال البيانات. لم يتم تسجيل الدخول أو بدء الحل؛ يلزم ربط رسمي وآمن بمنصة QUREO.";
+    `تم اختيار ${gradeName} - ${subjectName}. افتح QUREO وابدأ النشاط، ويمكنك إرسال السؤال هنا للحصول على المساعدة.`;
 
   progressBar.style.width = "0%";
-  progressText.textContent = "في انتظار الربط الرسمي بالمنصة.";
-
-  // لا ترسل بيانات الدخول إلى أي مكان.
-  // لا يوجد اتصال تلقائي بمنصة QUREO في هذه النسخة.
+  progressText.textContent = "جاهز لبدء التعلم.";
 });
