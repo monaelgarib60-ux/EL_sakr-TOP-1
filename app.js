@@ -1,186 +1,95 @@
 
 const $ = id => document.getElementById(id);
 
-let questions = JSON.parse(localStorage.getItem("questions") || "[]");
-let logs = JSON.parse(localStorage.getItem("logs") || "[]");
+let logs = JSON.parse(
+  localStorage.getItem("elsakr_logs") || "[]"
+);
 
-let current = 0;
-let order = [];
-let correct = 0;
-let answered = false;
-
-function save() {
-  localStorage.setItem("questions", JSON.stringify(questions));
-  localStorage.setItem("logs", JSON.stringify(logs));
+function saveLogs() {
+  localStorage.setItem(
+    "elsakr_logs",
+    JSON.stringify(logs)
+  );
 }
 
-function log(message) {
-  logs.unshift(message);
+function addLog(message) {
+  const time = new Date().toLocaleTimeString("ar-EG");
+
+  logs.unshift(`${time} - ${message}`);
   logs = logs.slice(0, 30);
-  save();
+
+  saveLogs();
   renderLogs();
 }
 
 function renderLogs() {
-  $("activityLog").innerHTML = "";
+  const list = $("activityLog");
+  list.innerHTML = "";
 
   logs.forEach(item => {
     const li = document.createElement("li");
     li.textContent = item;
-    $("activityLog").appendChild(li);
+    list.appendChild(li);
   });
-}
 
-function updateStats() {
-  $("totalCount").textContent = questions.length;
-  $("correctCount").textContent = correct;
-
-  $("rateCount").textContent = current > 0
-    ? Math.round(correct / current * 100) + "%"
-    : "—";
-}
-
-$("questionForm").addEventListener("submit", function(e) {
-  e.preventDefault();
-
-  const answers = [
-    $("answer0").value.trim(),
-    $("answer1").value.trim(),
-    $("answer2").value.trim(),
-    $("answer3").value.trim()
-  ];
-
-  const right = Number($("correctAnswer").value);
-
-  if (!answers[right]) {
-    alert("اكتب الإجابة الصحيحة أولاً");
-    return;
+  if (logs.length === 0) {
+    const li = document.createElement("li");
+    li.textContent = "لا يوجد نشاط حتى الآن.";
+    list.appendChild(li);
   }
-
-  questions.push({
-    text: $("questionText").value.trim(),
-    answers,
-    correct: right
-  });
-
-  save();
-  this.reset();
-
-  log("تمت إضافة سؤال جديد");
-  updateStats();
-
-  alert("تم حفظ السؤال بنجاح!");
-});
-
-function showQuestion() {
-  if (current >= order.length) {
-    $("quizArea").textContent =
-      `انتهى التدريب! نتيجتك ${correct} من ${order.length}`;
-
-    $("nextBtn").disabled = true;
-    updateStats();
-    log("انتهت جلسة التدريب");
-    return;
-  }
-
-  answered = false;
-
-  const q = questions[order[current]];
-
-  $("quizArea").innerHTML = "";
-
-  const title = document.createElement("h3");
-  title.textContent = q.text;
-  $("quizArea").appendChild(title);
-
-  q.answers.forEach((answer, index) => {
-    if (!answer) return;
-
-    const label = document.createElement("label");
-    const radio = document.createElement("input");
-
-    radio.type = "radio";
-    radio.name = "choice";
-    radio.value = index;
-
-    label.appendChild(radio);
-    label.appendChild(document.createTextNode(" " + answer));
-
-    label.style.display = "block";
-    label.style.padding = "10px";
-    label.style.cursor = "pointer";
-
-    $("quizArea").appendChild(label);
-
-    radio.addEventListener("change", () => {
-      checkAnswer(index);
-    });
-  });
-
-  $("nextBtn").disabled = true;
-  updateStats();
 }
 
-function checkAnswer(index) {
-  if (answered) return;
+// فتح منصة QUREO
+$("openLesson").addEventListener("click", () => {
+  const url = $("lessonUrl").value.trim();
 
-  answered = true;
+  if (url) {
+    try {
+      const parsed = new URL(url);
 
-  const q = questions[order[current]];
-  const feedback = document.createElement("p");
+      if (parsed.protocol !== "https:") {
+        alert("استخدم رابط HTTPS آمن.");
+        return;
+      }
 
-  if (index === q.correct) {
-    correct++;
-    feedback.textContent = "إجابة صحيحة! أحسنت 🎉";
-    feedback.style.color = "#55d6a3";
-    log("إجابة صحيحة");
+      window.open(parsed.href, "_blank", "noopener,noreferrer");
+      addLog("تم فتح رابط الدرس");
+    } catch {
+      alert("الرابط غير صحيح.");
+    }
   } else {
-    feedback.textContent =
-      "إجابة خاطئة. الصحيحة هي: " + q.answers[q.correct];
+    window.open(
+      "https://qureo.education/",
+      "_blank",
+      "noopener,noreferrer"
+    );
 
-    feedback.style.color = "#ff8ca8";
-    log("إجابة غير صحيحة");
+    addLog("تم فتح منصة QUREO");
   }
+});
 
-  $("quizArea").appendChild(feedback);
-  $("nextBtn").disabled = false;
+// شرح السؤال
+$("solveBtn").addEventListener("click", () => {
+  const question = $("question").value.trim();
 
-  updateStats();
-}
-
-$("startBtn").addEventListener("click", () => {
-  if (questions.length === 0) {
-    alert("أضف أسئلة أولاً!");
+  if (!question) {
+    alert("اكتب السؤال أولاً.");
     return;
   }
 
-  order = questions.map((_, i) => i);
-  order.sort(() => Math.random() - 0.5);
+  $("answer").textContent =
+    "تم تسجيل السؤال. يمكنك مراجعة نصه وطلب شرح خطوات الحل من مساعدك التعليمي.";
 
-  current = 0;
-  correct = 0;
-
-  log("بدأت جلسة تدريب جديدة");
-
-  showQuestion();
-
-  $("practiceSection").scrollIntoView({
-    behavior: "smooth"
-  });
+  addLog("تم تسجيل سؤال للمراجعة");
 });
 
-$("nextBtn").addEventListener("click", () => {
-  if (!answered) return;
-
-  current++;
-  showQuestion();
-});
-
+// مسح السجل
 $("clearLog").addEventListener("click", () => {
-  logs = [];
-  save();
-  renderLogs();
+  if (confirm("هل تريد مسح سجل النشاط؟")) {
+    logs = [];
+    saveLogs();
+    renderLogs();
+  }
 });
 
-updateStats();
 renderLogs();
