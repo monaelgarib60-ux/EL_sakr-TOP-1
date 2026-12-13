@@ -1,0 +1,181 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #0b0713;
+  color: white;
+  font-family: 'Cairo', sans-serif;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: auto;
+  max-width: 700px;
+  margin-bottom: 25px;
+}
+
+.logo {
+  background: linear-gradient(135deg, #984fff, #401080);
+  padding: 15px;
+  border-radius: 15px;
+  font-weight: bold;
+  font-size: 22px;
+}
+
+.header h1 {
+  font-size: 19px;
+  margin: 0;
+}
+
+.header p {
+  color: #a99bbd;
+  margin: 0;
+  font-size: 12px;
+}
+
+.status {
+  margin-right: auto;
+  color: #55d6a3;
+  font-size: 12px;
+}
+
+main {
+  max-width: 700px;
+  margin: auto;
+}
+
+.hero {
+  background: linear-gradient(135deg, #291543, #171025);
+  border: 1px solid #503477;
+  border-radius: 20px;
+  padding: 25px;
+  margin-bottom: 15px;
+}
+
+.hero h2 {
+  font-size: 24px;
+}
+
+.hero p {
+  color: #b9a9ce;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.stats div {
+  background: #171025;
+  border: 1px solid #35234e;
+  padding: 15px 5px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.stats span,
+.stats strong {
+  display: block;
+}
+
+.stats span {
+  color: #a99bbd;
+  font-size: 12px;
+}
+
+.stats strong {
+  color: #b997ff;
+  font-size: 24px;
+}
+
+.panel {
+  background: #171025;
+  border: 1px solid #35234e;
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 15px;
+}
+
+.panel h2 {
+  font-size: 19px;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  color: #d8cce8;
+  font-size: 13px;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1px solid #49335f;
+  background: #0e0918;
+  color: white;
+  font-family: inherit;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(100deg, #7138d4, #48218d);
+  color: white;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.4;
+}
+
+#quizArea {
+  background: #100b19;
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+
+#activityLog {
+  color: #bba9ce;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  color: #766a87;
+  padding: 20px;
+  font-size: 12px;
+}
+
+@media(max-width:450px) {
+  body {
+    padding: 12px;
+  }
+
+  .header h1 {
+    font-size: 15px;
+  }
+
+  .hero h2 {
+    font-size: 20px;
+  }
+}
