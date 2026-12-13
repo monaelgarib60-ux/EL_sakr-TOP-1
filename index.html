@@ -10,35 +10,47 @@
 
   <header>
     <h1>🦅 EL_sakr TOP 1</h1>
-    <p>مساعدك التعليمي لمنصة QUREO</p>
+    <p>المساعد التعليمي لمنصة QUREO</p>
   </header>
 
-  <main>
-    <section class="dashboard">
-      <h2>لوحة متابعة الفصول</h2>
-      <h3>إجمالي الفصول: 42</h3>
+  <main class="container">
 
-      <div class="progress-box">
-        <p>نسبة الإنجاز</p>
-        <div class="progress">
-          <div id="progressBar"></div>
-        </div>
-        <span id="progressText">0 / 42</span>
+    <section class="login">
+      <h2>بيانات الطالب</h2>
+
+      <label>كود الطالب</label>
+      <input type="text" id="studentCode"
+        placeholder="أدخل كود الطالب">
+
+      <label>كلمة المرور</label>
+      <input type="password" id="studentPassword"
+        placeholder="أدخل كلمة المرور">
+
+      <label>الصف الدراسي</label>
+      <select id="grade">
+        <option value="">حدد الصف</option>
+        <option value="first">الصف الأول الثانوي</option>
+        <option value="second">الصف الثاني الثانوي</option>
+      </select>
+
+      <label>المادة الدراسية</label>
+      <select id="subject" disabled>
+        <option value="">حدد الصف أولاً</option>
+      </select>
+
+      <button id="startBtn">ابدأ الحل التلقائي</button>
+
+      <div id="status"></div>
+    </section>
+
+    <section class="progress-section">
+      <h2>حالة التشغيل</h2>
+      <div class="progress">
+        <div id="progressBar"></div>
       </div>
+      <p id="progressText">في انتظار البدء...</p>
     </section>
 
-    <section>
-      <h2>الفصول الدراسية</h2>
-      <div id="chapters" class="chapters"></div>
-    </section>
-
-    <section class="helper">
-      <h2>المساعد التعليمي</h2>
-      <textarea id="question"
-        placeholder="اكتب سؤالًا من QUREO هنا..."></textarea>
-      <button id="solveBtn">شرح السؤال</button>
-      <div id="answer"></div>
-    </section>
   </main>
 
   <script src="app.js"></script>
