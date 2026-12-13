@@ -1,52 +1,25 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EL_sakr TOP 1</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<section class="browser-section">
+  <h2>🌐 معاينة التصفح</h2>
 
-<header>
-  <h1>🦅 EL_sakr TOP 1</h1>
-  <p>مساعد QUREO التعليمي</p>
-</header>
+  <div class="browser-bar">
+    <input
+      id="browserUrl"
+      type="url"
+      value="https://qureo.education/"
+      placeholder="رابط الصفحة"
+    >
+    <button id="openBrowser">فتح</button>
+  </div>
 
-<main class="container">
-  <section>
-    <h2>إعداد الطالب</h2>
+  <iframe
+    id="browserPreview"
+    src="about:blank"
+    title="معاينة منصة QUREO"
+    loading="lazy"
+    referrerpolicy="no-referrer"
+  ></iframe>
 
-    <label for="studentCode">كود الطالب</label>
-    <input id="studentCode" type="text"
-      placeholder="أدخل كود الطالب">
-
-    <label for="grade">الصف الدراسي</label>
-    <select id="grade">
-      <option value="">اختر الصف</option>
-      <option value="first">الأول الثانوي</option>
-      <option value="second">الثاني الثانوي</option>
-    </select>
-
-    <label for="subject">المادة</label>
-    <select id="subject" disabled>
-      <option value="">اختر الصف أولاً</option>
-    </select>
-
-    <button id="startBtn">ابدأ المساعدة التعليمية</button>
-
-    <div id="status">في انتظار اختيار الصف والمادة.</div>
-  </section>
-
-  <section>
-    <h2>التقدم</h2>
-    <div class="progress">
-      <div id="progressBar"></div>
-    </div>
-    <p id="progressText">لم يبدأ بعد</p>
-  </section>
-</main>
-
-<script src="app.js"></script>
-</body>
-</html>
+  <p id="browserStatus">
+    أدخل رابطًا لعرض الصفحة إذا كانت تسمح بالتضمين.
+  </p>
+</section>
