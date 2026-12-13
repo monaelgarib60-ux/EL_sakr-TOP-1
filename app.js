@@ -1,72 +1,49 @@
-const chaptersContainer = document.getElementById("chapters");
+const grade = document.getElementById("grade");
+const subject = document.getElementById("subject");
+const startBtn = document.getElementById("startBtn");
+const statusBox = document.getElementById("status");
 const progressBar = document.getElementById("progressBar");
 const progressText = document.getElementById("progressText");
 
-let completed = JSON.parse(
-  localStorage.getItem("completedChapters") || "[]"
-);
+grade.addEventListener("change", () => {
+  subject.innerHTML = "";
 
-function renderChapters() {
-  chaptersContainer.innerHTML = "";
-
-  for (let i = 1; i <= 42; i++) {
-    const isCompleted = completed.includes(i);
-
-    const chapter = document.createElement("div");
-    chapter.className = "chapter";
-
-    chapter.innerHTML = `
-      <h3>الفصل ${i}</h3>
-      <p>${isCompleted ? "مكتمل ✅" : "لم يكتمل بعد"}</p>
-      <button data-id="${i}">
-        ${isCompleted ? "إلغاء الإنجاز" : "تحديد كمكتمل"}
-      </button>
-    `;
-
-    chapter.querySelector("button").addEventListener("click", () => {
-      toggleChapter(i);
-    });
-
-    chaptersContainer.appendChild(chapter);
-  }
-
-  updateProgress();
-}
-
-function toggleChapter(id) {
-  if (completed.includes(id)) {
-    completed = completed.filter(ch => ch !== id);
+  if (grade.value === "first") {
+    subject.disabled = false;
+    addSubject("javascript", "JavaScript");
+  } else if (grade.value === "second") {
+    subject.disabled = false;
+    addSubject("finance", "الثقافة المالية");
+    addSubject("python", "Python");
+    addSubject("javascript", "JavaScript");
   } else {
-    completed.push(id);
+    subject.disabled = true;
+    addSubject("", "حدد الصف أولاً");
   }
+});
 
-  localStorage.setItem(
-    "completedChapters",
-    JSON.stringify(completed)
-  );
-
-  renderChapters();
+function addSubject(value, text) {
+  const option = document.createElement("option");
+  option.value = value;
+  option.textContent = text;
+  subject.appendChild(option);
 }
 
-function updateProgress() {
-  const count = completed.length;
-  const percentage = (count / 42) * 100;
+startBtn.addEventListener("click", () => {
+  const code = document.getElementById("studentCode").value.trim();
+  const password = document.getElementById("studentPassword").value;
 
-  progressBar.style.width = percentage + "%";
-  progressText.textContent = `${count} / 42 فصل`;
-}
-
-document.getElementById("solveBtn").addEventListener("click", () => {
-  const question = document.getElementById("question").value.trim();
-  const answer = document.getElementById("answer");
-
-  if (!question) {
-    answer.textContent = "اكتب السؤال أولًا.";
+  if (!code || !password || !grade.value || !subject.value) {
+    statusBox.textContent = "من فضلك أكمل جميع البيانات والاختيارات.";
     return;
   }
 
-  answer.textContent =
-    "تم استلام السؤال. راجعه مع المساعد التعليمي للحصول على شرح الحل.";
-});
+  statusBox.textContent =
+    "تم التحقق من إدخال البيانات. لم يتم تسجيل الدخول أو بدء الحل؛ يلزم ربط رسمي وآمن بمنصة QUREO.";
 
-renderChapters();
+  progressBar.style.width = "0%";
+  progressText.textContent = "في انتظار الربط الرسمي بالمنصة.";
+
+  // لا ترسل بيانات الدخول إلى أي مكان.
+  // لا يوجد اتصال تلقائي بمنصة QUREO في هذه النسخة.
+});
