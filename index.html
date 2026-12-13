@@ -4,79 +4,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EL_sakr TOP 1</title>
+  <title>EL_sakr TOP 1 | QUREO</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="header">
-    <div class="logo">ES</div>
-    <div>
-      <h1>EL_sakr TOP 1</h1>
-      <p>مساعد المذاكرة والتدريب</p>
-    </div>
-    <span class="status">● جاهز للعمل</span>
-  </header>
+<header class="header">
+  <div class="logo">ES</div>
+  <div>
+    <h1>EL_sakr TOP 1</h1>
+    <p>QUREO Learning Assistant</p>
+  </div>
+  <span class="status">● ONLINE</span>
+</header>
 
-  <main>
-    <section class="hero">
-      <p>مساحة مذاكرتك الذكية</p>
-      <h2>ابدأ جلسة تدريب جديدة</h2>
-      <p>اختبر معلوماتك وتابع تقدمك بسهولة.</p>
-      <button id="startBtn">ابدأ التدريب ▷</button>
-    </section>
+<main>
 
-    <section class="stats">
-      <div><span>عدد الأسئلة</span><strong id="totalCount">0</strong></div>
-      <div><span>إجابات صحيحة</span><strong id="correctCount">0</strong></div>
-      <div><span>نسبة النجاح</span><strong id="rateCount">—</strong></div>
-    </section>
+<section class="hero">
+  <span class="tag">SMART LEARNING</span>
+  <h2>مرحباً بك في EL_sakr</h2>
+  <p>مساعدك الذكي للتعلم والتدريب على QUREO.</p>
+</section>
 
-    <section class="panel">
-      <h2>بنك الأسئلة</h2>
-      <form id="questionForm">
-        <label>السؤال</label>
-        <textarea id="questionText" required placeholder="اكتب السؤال"></textarea>
+<section class="panel">
+  <h2>إعداد الدراسة</h2>
 
-        <label>الإجابة الأولى</label>
-        <input id="answer0" required>
+  <label>الصف الدراسي</label>
+  <select id="grade">
+    <option value="1">الصف الأول الثانوي</option>
+    <option value="2">الصف الثاني الثانوي</option>
+  </select>
 
-        <label>الإجابة الثانية</label>
-        <input id="answer1" required>
+  <label>رابط الدرس (اختياري)</label>
+  <input id="lessonUrl" type="url"
+    placeholder="ضع رابط درس QUREO">
 
-        <label>الإجابة الثالثة</label>
-        <input id="answer2">
+  <button id="openLesson">فتح منصة QUREO</button>
+</section>
 
-        <label>الإجابة الرابعة</label>
-        <input id="answer3">
+<section class="panel">
+  <h2>مساعد الأسئلة</h2>
+  <p class="muted">أدخل السؤال لتحصل على شرح ومساعدة.</p>
 
-        <label>الإجابة الصحيحة</label>
-        <select id="correctAnswer">
-          <option value="0">الإجابة الأولى</option>
-          <option value="1">الإجابة الثانية</option>
-          <option value="2">الإجابة الثالثة</option>
-          <option value="3">الإجابة الرابعة</option>
-        </select>
+  <textarea id="question"
+    placeholder="اكتب السؤال هنا..."
+    rows="5"></textarea>
 
-        <button type="submit">＋ حفظ السؤال</button>
-      </form>
-    </section>
+  <button id="solveBtn">شرح السؤال</button>
 
-    <section class="panel" id="practiceSection">
-      <h2>جلسة التدريب</h2>
-      <div id="quizArea">أضف أسئلة أولاً لبدء التدريب.</div>
-      <button id="nextBtn" disabled>السؤال التالي</button>
-    </section>
+  <div id="answer" class="answer">
+    ستظهر المساعدة هنا.
+  </div>
+</section>
 
-    <section class="panel">
-      <h2>سجل النشاط</h2>
-      <button id="clearLog">مسح السجل</button>
-      <ul id="activityLog"></ul>
-    </section>
-  </main>
+<section class="panel">
+  <h2>سجل النشاط</h2>
+  <ul id="activityLog"></ul>
+  <button id="clearLog" class="secondary">
+    مسح السجل
+  </button>
+</section>
 
-  <footer>EL_sakr TOP 1 © 2026</footer>
+</main>
 
-  <script src="app.js"></script>
+<footer>EL_sakr TOP 1 © 2026</footer>
+
+<script src="app.js"></script>
 </body>
 </html>
