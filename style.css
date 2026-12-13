@@ -6,15 +6,15 @@
 
 body {
   background: #100d1d;
-  color: white;
+  color: #fff;
   font-family: Arial, sans-serif;
-  padding: 20px;
+  padding: 18px;
 }
 
 header {
-  text-align: center;
+  background: linear-gradient(135deg, #792fe0, #251044);
   padding: 30px 15px;
-  background: linear-gradient(135deg, #702bd1, #241044);
+  text-align: center;
   border-radius: 18px;
   margin-bottom: 25px;
 }
@@ -25,7 +25,7 @@ header h1 {
 }
 
 header p {
-  color: #ddd0ff;
+  color: #e0d2ff;
 }
 
 .container {
@@ -36,9 +36,9 @@ header p {
 section {
   background: #1d1830;
   padding: 22px;
+  border: 1px solid #493568;
   border-radius: 16px;
   margin-bottom: 20px;
-  border: 1px solid #493568;
 }
 
 h2 {
@@ -48,17 +48,22 @@ h2 {
 
 label {
   display: block;
-  margin: 15px 0 8px;
+  margin: 16px 0 8px;
 }
 
-input, select {
+input,
+select {
   width: 100%;
   padding: 14px;
   border-radius: 10px;
   background: #100d1d;
   color: white;
   border: 1px solid #60458b;
-  outline: none;
+  font-size: 16px;
+}
+
+select:disabled {
+  opacity: 0.5;
 }
 
 button {
@@ -71,15 +76,17 @@ button {
   color: white;
   font-size: 17px;
   font-weight: bold;
+  cursor: pointer;
 }
 
 button:hover {
   background: #a16aff;
 }
 
-#status, #progressText {
+#status,
+#progressText {
   margin-top: 18px;
-  line-height: 1.7;
+  line-height: 1.8;
   color: #d4c2ff;
 }
 
@@ -94,5 +101,5 @@ button:hover {
   width: 0%;
   height: 100%;
   background: #9b65ff;
-  transition: 0.3s;
+  transition: width 0.3s;
 }
