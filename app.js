@@ -1,95 +1,72 @@
+const chaptersContainer = document.getElementById("chapters");
+const progressBar = document.getElementById("progressBar");
+const progressText = document.getElementById("progressText");
 
-const $ = id => document.getElementById(id);
-
-let logs = JSON.parse(
-  localStorage.getItem("elsakr_logs") || "[]"
+let completed = JSON.parse(
+  localStorage.getItem("completedChapters") || "[]"
 );
 
-function saveLogs() {
-  localStorage.setItem(
-    "elsakr_logs",
-    JSON.stringify(logs)
-  );
-}
+function renderChapters() {
+  chaptersContainer.innerHTML = "";
 
-function addLog(message) {
-  const time = new Date().toLocaleTimeString("ar-EG");
+  for (let i = 1; i <= 42; i++) {
+    const isCompleted = completed.includes(i);
 
-  logs.unshift(`${time} - ${message}`);
-  logs = logs.slice(0, 30);
+    const chapter = document.createElement("div");
+    chapter.className = "chapter";
 
-  saveLogs();
-  renderLogs();
-}
+    chapter.innerHTML = `
+      <h3>الفصل ${i}</h3>
+      <p>${isCompleted ? "مكتمل ✅" : "لم يكتمل بعد"}</p>
+      <button data-id="${i}">
+        ${isCompleted ? "إلغاء الإنجاز" : "تحديد كمكتمل"}
+      </button>
+    `;
 
-function renderLogs() {
-  const list = $("activityLog");
-  list.innerHTML = "";
+    chapter.querySelector("button").addEventListener("click", () => {
+      toggleChapter(i);
+    });
 
-  logs.forEach(item => {
-    const li = document.createElement("li");
-    li.textContent = item;
-    list.appendChild(li);
-  });
-
-  if (logs.length === 0) {
-    const li = document.createElement("li");
-    li.textContent = "لا يوجد نشاط حتى الآن.";
-    list.appendChild(li);
+    chaptersContainer.appendChild(chapter);
   }
+
+  updateProgress();
 }
 
-// فتح منصة QUREO
-$("openLesson").addEventListener("click", () => {
-  const url = $("lessonUrl").value.trim();
-
-  if (url) {
-    try {
-      const parsed = new URL(url);
-
-      if (parsed.protocol !== "https:") {
-        alert("استخدم رابط HTTPS آمن.");
-        return;
-      }
-
-      window.open(parsed.href, "_blank", "noopener,noreferrer");
-      addLog("تم فتح رابط الدرس");
-    } catch {
-      alert("الرابط غير صحيح.");
-    }
+function toggleChapter(id) {
+  if (completed.includes(id)) {
+    completed = completed.filter(ch => ch !== id);
   } else {
-    window.open(
-      "https://qureo.education/",
-      "_blank",
-      "noopener,noreferrer"
-    );
-
-    addLog("تم فتح منصة QUREO");
+    completed.push(id);
   }
-});
 
-// شرح السؤال
-$("solveBtn").addEventListener("click", () => {
-  const question = $("question").value.trim();
+  localStorage.setItem(
+    "completedChapters",
+    JSON.stringify(completed)
+  );
+
+  renderChapters();
+}
+
+function updateProgress() {
+  const count = completed.length;
+  const percentage = (count / 42) * 100;
+
+  progressBar.style.width = percentage + "%";
+  progressText.textContent = `${count} / 42 فصل`;
+}
+
+document.getElementById("solveBtn").addEventListener("click", () => {
+  const question = document.getElementById("question").value.trim();
+  const answer = document.getElementById("answer");
 
   if (!question) {
-    alert("اكتب السؤال أولاً.");
+    answer.textContent = "اكتب السؤال أولًا.";
     return;
   }
 
-  $("answer").textContent =
-    "تم تسجيل السؤال. يمكنك مراجعة نصه وطلب شرح خطوات الحل من مساعدك التعليمي.";
-
-  addLog("تم تسجيل سؤال للمراجعة");
+  answer.textContent =
+    "تم استلام السؤال. راجعه مع المساعد التعليمي للحصول على شرح الحل.";
 });
 
-// مسح السجل
-$("clearLog").addEventListener("click", () => {
-  if (confirm("هل تريد مسح سجل النشاط؟")) {
-    logs = [];
-    saveLogs();
-    renderLogs();
-  }
-});
-
-renderLogs();
+renderChapters();
