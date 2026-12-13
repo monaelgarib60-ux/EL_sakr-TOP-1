@@ -8,51 +8,45 @@
 </head>
 <body>
 
-  <header>
-    <h1>🦅 EL_sakr TOP 1</h1>
-    <p>المساعد التعليمي لمنصة QUREO</p>
-  </header>
+<header>
+  <h1>🦅 EL_sakr TOP 1</h1>
+  <p>مساعد QUREO التعليمي</p>
+</header>
 
-  <main class="container">
+<main class="container">
+  <section>
+    <h2>إعداد الطالب</h2>
 
-    <section class="login">
-      <h2>بيانات الطالب</h2>
+    <label for="studentCode">كود الطالب</label>
+    <input id="studentCode" type="text"
+      placeholder="أدخل كود الطالب">
 
-      <label>كود الطالب</label>
-      <input type="text" id="studentCode"
-        placeholder="أدخل كود الطالب">
+    <label for="grade">الصف الدراسي</label>
+    <select id="grade">
+      <option value="">اختر الصف</option>
+      <option value="first">الأول الثانوي</option>
+      <option value="second">الثاني الثانوي</option>
+    </select>
 
-      <label>كلمة المرور</label>
-      <input type="password" id="studentPassword"
-        placeholder="أدخل كلمة المرور">
+    <label for="subject">المادة</label>
+    <select id="subject" disabled>
+      <option value="">اختر الصف أولاً</option>
+    </select>
 
-      <label>الصف الدراسي</label>
-      <select id="grade">
-        <option value="">حدد الصف</option>
-        <option value="first">الصف الأول الثانوي</option>
-        <option value="second">الصف الثاني الثانوي</option>
-      </select>
+    <button id="startBtn">ابدأ المساعدة التعليمية</button>
 
-      <label>المادة الدراسية</label>
-      <select id="subject" disabled>
-        <option value="">حدد الصف أولاً</option>
-      </select>
+    <div id="status">في انتظار اختيار الصف والمادة.</div>
+  </section>
 
-      <button id="startBtn">ابدأ الحل التلقائي</button>
+  <section>
+    <h2>التقدم</h2>
+    <div class="progress">
+      <div id="progressBar"></div>
+    </div>
+    <p id="progressText">لم يبدأ بعد</p>
+  </section>
+</main>
 
-      <div id="status"></div>
-    </section>
-
-    <section class="progress-section">
-      <h2>حالة التشغيل</h2>
-      <div class="progress">
-        <div id="progressBar"></div>
-      </div>
-      <p id="progressText">في انتظار البدء...</p>
-    </section>
-
-  </main>
-
-  <script src="app.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
